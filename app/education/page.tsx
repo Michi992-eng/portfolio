@@ -17,7 +17,7 @@ export const metadata = {
 export default function EducationPage() {
   return (
     <main className="cn">
-      <Cinematic />
+      <Cinematic fixed={1.5} />
       <CnHeader />
       <section className="cn-sec" data-stage>
         <div className="cn-col cn-wide">
@@ -28,7 +28,7 @@ export default function EducationPage() {
             <div>
               <span>CLASS OF 2027 · SECONDARY EDUCATION</span>
               <h2>Shine Mongol School</h2>
-              <p>Ulaanbaatar, Mongolia · Mongolian National Curriculum, Grade 12. Intended major: Computer Science.</p>
+              <p>Ulaanbaatar, Mongolia · Mongolian National Curriculum, Grade 12.</p>
             </div>
           </div>
           <dl className="cn-glance cn-reveal"><div><dt>GPA</dt><dd>4.0 / 4.0</dd></div><div><dt>Class rank</dt><dd>4 / 140</dd></div></dl>

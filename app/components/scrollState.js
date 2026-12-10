@@ -1,1 +1,1 @@
-export const scrollState = { stage: 0 };
+export const scrollState = { stage: 0, snap: false };

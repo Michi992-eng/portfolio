@@ -18,7 +18,7 @@ export const metadata = {
 export default function HonorsPage() {
   return (
     <main className="cn">
-      <Cinematic />
+      <Cinematic fixed={1.5} />
       <CnHeader />
       <section className="cn-sec" data-stage>
         <div className="cn-col cn-wide">

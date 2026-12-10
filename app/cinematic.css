@@ -50,3 +50,41 @@
 .cn-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 34px; }
 .cn-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 1px solid #2c2c31; }
 @media (max-width: 900px) { .cn-nav nav a { padding: 8px 9px; font-size: 10px; letter-spacing: .06em; } .cn-nav { left: 2%; right: 2%; } }
+
+/* Scroll-choreographed scenes (home) */
+.cn-spacer { position: relative; height: 200vh; pointer-events: none; }
+.cn-spacer.s0 { height: 120vh; }
+.cn-spacer i { position: absolute; left: 0; width: 1px; height: 1px; }
+.cn-scene { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; padding: 110px 6% 50px; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; }
+.cn-scene.on { opacity: 1; visibility: visible; transition-delay: 0s; }
+.cn-scene::before { content: ""; position: absolute; inset: 0; z-index: -1; }
+.cn-scene.left::before { background: linear-gradient(90deg, rgba(10,10,12,.9) 0, rgba(10,10,12,.62) 36%, transparent 62%); }
+.cn-scene.right { justify-content: flex-end; } .cn-scene.right::before { background: linear-gradient(270deg, rgba(10,10,12,.9) 0, rgba(10,10,12,.62) 36%, transparent 62%); }
+.cn-scene.bottom { align-items: flex-end; justify-content: center; text-align: center; padding-bottom: 40px; }
+.cn-scene.bottom::before { background: linear-gradient(0deg, rgba(10,10,12,.94) 0, rgba(10,10,12,.78) 24%, transparent 46%); }
+.cn-scene.bottom .cn-col { max-width: 720px; } .cn-scene.bottom .cn-links { justify-content: center; }
+.cn-item { opacity: 0; transform: translateY(26px); visibility: hidden; pointer-events: none; transition: opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1), visibility 0s .7s; }
+.cn-item.on { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.cn-scene.on .cn-col { pointer-events: none; }
+.cn-intro .cn-col { max-width: 900px; } .cn-intro h1 { font-size: clamp(48px, 8vw, 120px); letter-spacing: -.03em; }
+.cn-role { margin-top: 28px; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: #e8e6df; }
+.cn-rise { animation: cnrise 1s cubic-bezier(.2,.7,.2,1) both; } @keyframes cnrise { from { opacity: 0; transform: translateY(34px); } }
+.cn-scroll { display: flex; align-items: center; gap: 12px; margin-top: 56px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #8d8b84; }
+.cn-scroll i { width: 1px; height: 46px; background: linear-gradient(#f4f2ec, transparent); animation: cnline 1.8s ease-in-out infinite; transform-origin: top; } @keyframes cnline { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.cn-project { padding: 22px 0; border-top: 1px solid #2c2c31; position: absolute; width: 100%; }
+.cn-project + .cn-project { position: absolute; }
+.cn-project span { font-size: 11px; letter-spacing: .16em; color: #d9b8c4; }
+.cn-project h2 { font-size: clamp(28px, 3.2vw, 44px); margin: 10px 0 12px; letter-spacing: -.01em; }
+.cn-project p { font-size: 15px; line-height: 1.7; color: #cfcdc5; } .cn-more { margin-top: 14px; font-size: 13px !important; color: #8d8b84 !important; } .cn-more a { border-bottom: 1px solid #555; }
+#projects { position: relative; min-height: 480px; width: min(520px, 88vw); }
+.cn-contact { flex-wrap: wrap; } .cn-btn { padding: 10px 20px; border: 1px solid #f4f2ec !important; border-radius: 99px; } .cn-btn:hover { background: #f4f2ec; color: #0a0a0c !important; }
+.cn-scene .cn-photos { grid-template-columns: repeat(6, 1fr); } 
+@media (max-width: 900px) {
+  .cn-scene { align-items: flex-end; padding: 90px 4% 20px; }
+  .cn-scene.left::before, .cn-scene.right::before, .cn-scene.bottom::before { background: linear-gradient(0deg, rgba(10,10,12,.95) 0, rgba(10,10,12,.8) 55%, transparent 100%); }
+  .cn-scene .cn-col { max-width: none; background: none; backdrop-filter: none; padding: 0; }
+  .cn-scene h2 { font-size: 30px; } .cn-lead { font-size: 14px; margin-top: 12px; line-height: 1.6; }
+  .cn-intro { align-items: center; } .cn-project h2 { font-size: 24px; }
+  #projects { min-height: 420px; } .cn-scene .cn-photos { grid-template-columns: repeat(3, 1fr); }
+}
+html.cn-debug .cn-rise { animation: none; }

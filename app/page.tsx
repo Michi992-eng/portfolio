@@ -2,83 +2,9 @@ import Link from "next/link";
 import Cinematic from "./components/Cinematic";
 import "./cinematic.css";
 
-const projects = [
-  {
-    number: "01",
-    slug: "suuprep",
-    title: "Suprep",
-    type: "SAT math · Learning platform",
-    description:
-      "A full-stack SAT Math learning platform built to make structured practice more accessible to high school students.",
-    tags: ["React", "Node.js", "800+ students"],
-    mark: "∑",
-    url: "https://suuprep-app.vercel.app/",
-  },
-  {
-    number: "02",
-    slug: "sudartan",
-    title: "Sudartan",
-    type: "University entrance · Test prep",
-    description:
-      "A test-preparation platform for students preparing for Mongolia’s national university admission exam.",
-    tags: ["Next.js", "React", "Team development"],
-    mark: "S",
-    url: "https://sudartan.com/",
-  },
-  {
-    number: "03",
-    slug: "rhymnast",
-    title: "Rhymnast",
-    type: "Sports technology · AI judging",
-    description:
-      "A camera-based judging assistant that analyzes gymnastics movement and supports scoring during training and competition.",
-    tags: ["Pose tracking", "Scoring", "Gymnastics"],
-    mark: "✳",
-    url: "https://rhymnast.pages.dev/",
-  },
-  {
-    number: "04",
-    slug: "mindmaze",
-    title: "MindMaze Academy",
-    type: "Education · Academy website",
-    description:
-      "The official website for an academy using coding and traditional Mongolian puzzles to spark young learners’ curiosity.",
-    tags: ["Next.js", "TypeScript", "UI/UX"],
-    mark: "M",
-    url: "https://mindmaze-rho.vercel.app/",
-  },
-];
+const photos = [1, 2, 3, 4, 5, 6].map((n) => ({ src: `/photos/${n}.jpg`, alt: `Rhythmic gymnastics photo ${n}` }));
 
-const photos = [
-  { src: "/photos/1.jpg", alt: "Performing at a rhythmic gymnastics competition" },
-  { src: "/photos/2.jpg", alt: "Training in the hall" },
-  { src: "/photos/3.jpg", alt: "Competition leotard with a bronze medal" },
-  { src: "/photos/4.jpg", alt: "Gold and silver medals" },
-  { src: "/photos/5.jpg", alt: "Medals and certificates" },
-  { src: "/photos/6.jpg", alt: "Medals, certificates and trophy" },
-];
-
-const glance = [
-  { label: "Grade", value: "12th grade" },
-  { label: "School", value: "Shine Mongol" },
-  { label: "GPA", value: "4.0 / 4.0" },
-  { label: "Class rank", value: "4 / 140" },
-  { label: "Intended major", value: "Computer Science" },
-];
-
-const experience = [
-  { tag: "INTERNSHIP", title: "Pinecone — Seattle", text: "Internship with the Pinecone team in Seattle, working in a real software environment." },
-  { tag: "PROJECTS", title: "Pinecone projects", text: "Built software projects through the Pinecone program, including the PineQuest hackathon." },
-  { tag: "VOLUNTEERING", title: "Red Cross", text: "Community involvement and volunteering with the Red Cross." },
-  { tag: "SPORT", title: "Gymnastics — Master of Sports", text: "Years of competitive training and 30+ national and international medals." },
-];
-
-const strengths = [
-  { number: "01", title: "Curiosity", text: "I like asking how things work, then making something I can learn from." },
-  { number: "02", title: "Discipline", text: "Years of gymnastics taught me to show up, focus on the details, and keep improving." },
-  { number: "03", title: "Experimentation", text: "I learn by building: small ideas, real feedback, and another thoughtful iteration." },
-];
-
+// Scroll "stage": 0 intro · 1 hoop · 2 ball · 3 clubs · 4 ribbon · 5 contact
 export default function Home() {
   return (
     <main id="home" className="cn">
@@ -94,63 +20,95 @@ export default function Home() {
         </nav>
       </header>
 
-      <section className="cn-sec" data-stage>
-        <div className="cn-col">
-          <p className="cn-eyebrow cn-reveal">MICHID-ERDENE CHADRAABAL · MONGOLIA</p>
-          <h1 className="cn-reveal">Developer.<br /><em>Gymnast.</em></h1>
-          <p className="cn-lead cn-reveal">Computer science student and National Master of Sports in gymnastics from Mongolia. I build software that helps students learn.</p>
-          <div className="cn-photos cn-reveal">{photos.map((ph) => <img key={ph.src} src={ph.src} alt={ph.alt} loading="lazy" />)}</div>
+      {/* 00 — INTRODUCTION (no apparatus) */}
+      <section className="cn-scene cn-intro on" data-at="-1" data-until="0.7">
+        <div className="cn-col cn-wide">
+          <h1 className="cn-rise" style={{ animationDelay: ".25s" }}>Michid-Erdene<br /><em>Chadraabal</em></h1>
+          <p className="cn-role cn-rise" style={{ animationDelay: ".55s" }}>Computer Science Enthusiast | Creative Technologist | Rhythmic Gymnast</p>
+          <p className="cn-lead cn-rise" style={{ animationDelay: ".7s" }}>Exploring the intersection of technology, artificial intelligence, and human movement.</p>
+          <p className="cn-scroll cn-rise" style={{ animationDelay: "1s" }}><i /> Scroll</p>
         </div>
       </section>
 
-      <section className="cn-sec" id="about" data-stage>
+      {/* 01 — HOOP: about (left) */}
+      <section className="cn-scene left" data-at="1.05" data-until="2.0">
         <div className="cn-col">
-          <p className="cn-eyebrow cn-reveal">01 / ABOUT ME</p>
-          <h2 className="cn-reveal">Where discipline <em>meets code.</em></h2>
-          <p className="cn-lead cn-reveal">I’m a 12th-grade student at Shine Mongol School in Ulaanbaatar, planning to study Computer Science. I build web platforms that help students prepare for exams, and I enjoy turning a rough idea into a product people use.</p>
-          <p className="cn-lead cn-reveal">I’m also a National Master of Sports in gymnastics with 30+ national and international medals. Years of training taught me discipline and consistency, and I bring both to every project.</p>
-          <div className="cn-list" id="experience">
-            {experience.map((e) => <div className="cn-reveal" key={e.title}><span>{e.tag}</span><h3>{e.title}</h3><p>{e.text}</p></div>)}
+          <p className="cn-eyebrow cn-item" data-at="1.1">01 / ABOUT</p>
+          <h2 className="cn-item" data-at="1.2">A student, an athlete, <em>a developer.</em></h2>
+          <p className="cn-lead cn-item" data-at="1.35">I’m a 12th-grade student at Shine Mongol School in Ulaanbaatar, preparing to study Computer Science.</p>
+          <p className="cn-lead cn-item" data-at="1.5">I’m a National Master of Sports in rhythmic gymnastics, with more than 30 national and international medals.</p>
+          <p className="cn-lead cn-item" data-at="1.65">I’m interested in computer science, artificial intelligence, and the technology that makes software useful to the people who use it.</p>
+        </div>
+      </section>
+
+      {/* 02 — BALL: background (left, ball zooms in) */}
+      <section className="cn-scene left" data-at="2.2" data-until="3.1">
+        <div className="cn-col">
+          <p className="cn-eyebrow cn-item" data-at="2.25">02 / BACKGROUND</p>
+          <h2 className="cn-item" data-at="2.35">From the floor <em>to the code.</em></h2>
+          <p className="cn-lead cn-item" data-at="2.45">Gymnastics taught me to break a complex movement into small, repeatable parts. That habit now shapes how I approach programming.</p>
+          <p className="cn-lead cn-item" data-at="2.6">I’m especially interested in using computational tools, such as computer vision and motion tracking, to understand and measure human movement.</p>
+          <p className="cn-lead cn-item" data-at="2.75">That interest drives my projects: software that helps athletes and students learn, practise, and improve.</p>
+          <div className="cn-photos cn-item" data-at="2.85">{photos.map((p) => <img key={p.src} src={p.src} alt={p.alt} loading="lazy" />)}</div>
+        </div>
+      </section>
+
+      {/* 03 — CLUBS: projects (right) */}
+      <section className="cn-scene right" data-at="3.3" data-until="4.0">
+        <div className="cn-col" id="projects">
+          <p className="cn-eyebrow cn-item" data-at="3.35">03 / PROJECTS</p>
+          <article className="cn-project cn-item" data-at="3.4" data-until="3.8">
+            <span>PROJECT 01 · FOUNDER</span>
+            <h2>Gymnastics Competition Management System</h2>
+            <p>An AI-powered judging system that uses camera-based motion tracking to analyze gymnasts’ movements and assist in performance scoring, with a tablet-based interface for judges.</p>
+            <div className="cn-tags"><i>Artificial Intelligence</i><i>Computer Vision</i><i>Motion Tracking</i><i>Human Movement Analysis</i></div>
+            <div className="cn-links"><Link href="/projects/rhymnast">Case study ↗</Link><a href="https://rhymnast.pages.dev/" target="_blank" rel="noreferrer">Live site ↗</a></div>
+          </article>
+          <article className="cn-project cn-item" data-at="3.8">
+            <span>PROJECT 02 · PROJECT CREATOR / DEVELOPER</span>
+            <h2>Sudartan</h2>
+            <p>A project I created during my internship at Pinecone Academy: a test-preparation platform for Mongolia’s national university admission exam.</p>
+            <div className="cn-links"><Link href="/projects/sudartan">Case study ↗</Link><a href="https://sudartan.com/" target="_blank" rel="noreferrer">Live site ↗</a></div>
+            <p className="cn-more">Also: <Link href="/projects/suuprep">Suprep</Link> · <Link href="/projects/mindmaze">MindMaze Academy</Link></p>
+          </article>
+        </div>
+      </section>
+
+      {/* 04 — RIBBON: education & skills (left) */}
+      <section className="cn-scene left" data-at="4.7" data-until="5.35">
+        <div className="cn-col">
+          <p className="cn-eyebrow cn-item" data-at="4.75">04 / EDUCATION &amp; SKILLS</p>
+          <h2 className="cn-item" data-at="4.85">Shine Mongol School</h2>
+          <p className="cn-lead cn-item" data-at="4.95">Ulaanbaatar · Class of 2027 · Intended major: Computer Science</p>
+          <dl className="cn-glance cn-item" data-at="5.0"><div><dt>GPA</dt><dd>4.0 / 4.0</dd></div><div><dt>Class rank</dt><dd>4 / 140</dd></div></dl>
+          <div className="cn-tags cn-item" data-at="5.1"><i>React</i><i>Next.js</i><i>TypeScript</i><i>Node.js</i><i>Three.js</i><i>Computer vision</i></div>
+          <div className="cn-links cn-item" data-at="5.15"><Link href="/education">Education ↗</Link><Link href="/honors">Honors ↗</Link></div>
+        </div>
+      </section>
+
+      {/* 05 — CONTACT (ribbon keeps moving) */}
+      <section className="cn-scene bottom" data-at="5.45">
+        <div className="cn-col">
+          <h2 className="cn-item" data-at="5.5">Get in Touch</h2>
+          <p className="cn-lead cn-item" data-at="5.6">I’m always interested in connecting with people working across technology, creativity, and innovation.</p>
+          <a className="cn-mail cn-item" data-at="5.7" href="mailto:chmichiderdene@gmail.com">chmichiderdene@gmail.com ↗</a>
+          <div className="cn-links cn-contact cn-item" data-at="5.8">
+            <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="/resume.pdf" download>Resume ↓</a>
+            <a className="cn-btn" href="mailto:chmichiderdene@gmail.com">Say hello</a>
           </div>
-        </div>
-      </section>
-
-      <section className="cn-sec" id="work" data-stage>
-        <div className="cn-col">
-          <p className="cn-eyebrow cn-reveal">02 / PROJECTS</p>
-          <h2 className="cn-reveal">Made with <em>curiosity.</em></h2>
-          <div className="cn-list">
-            {projects.map((p) => (
-              <article className="cn-reveal" key={p.number}>
-                <span>{p.number} · {p.type}</span>
-                <h3>{p.title}</h3>
-                <p>{p.description}</p>
-                <div className="cn-tags">{p.tags.map((t) => <i key={t}>{t}</i>)}</div>
-                <div className="cn-links"><Link href={`/projects/${p.slug}`}>Case study ↗</Link><a href={p.url} target="_blank" rel="noreferrer">Live site ↗</a></div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="cn-sec" data-stage>
-        <div className="cn-col">
-          <p className="cn-eyebrow cn-reveal">03 / EDUCATION</p>
-          <h2 className="cn-reveal">Learning with <em>a direction.</em></h2>
-          <p className="cn-lead cn-reveal">Shine Mongol School, Ulaanbaatar · Class of 2027 · Intended major: Computer Science.</p>
-          <dl className="cn-glance cn-reveal"><div><dt>GPA</dt><dd>4.0 / 4.0</dd></div><div><dt>Class rank</dt><dd>4 / 140</dd></div></dl>
-          <div className="cn-links cn-reveal"><Link href="/education">Full education ↗</Link><Link href="/honors">Honors &amp; awards ↗</Link></div>
-        </div>
-      </section>
-
-      <section className="cn-sec cn-end" id="contact" data-stage>
-        <div className="cn-col">
-          <p className="cn-eyebrow cn-reveal">04 / THE NEXT HELLO</p>
-          <h2 className="cn-reveal">Have a good <em>question?</em></h2>
-          <a className="cn-mail cn-reveal" href="mailto:chmichiderdene@gmail.com">chmichiderdene@gmail.com ↗</a>
           <p className="cn-foot">© 2026 Michid-Erdene Chadraabal</p>
         </div>
       </section>
+
+      {/* Scroll spacers: each integer stage starts at the top of one */}
+      <div className="cn-spacer s0" data-stage />
+      <div className="cn-spacer" data-stage><i id="about" style={{ top: "35%" }} /></div>
+      <div className="cn-spacer" data-stage />
+      <div className="cn-spacer" data-stage><i id="work" style={{ top: "40%" }} /></div>
+      <div className="cn-spacer" data-stage />
+      <div className="cn-spacer" data-stage><i id="contact" style={{ top: "50%" }} /></div>
     </main>
   );
 }
