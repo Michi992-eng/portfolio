@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import Image from "next/image";
 import Cinematic from "../components/Cinematic";
 import { CnHeader, CnFooter } from "../components/CnChrome";
@@ -15,8 +17,9 @@ export const metadata = {
 };
 
 export default function EducationPage() {
+  const hasLogo = fs.existsSync(path.join(process.cwd(), "public", "shine-mongol-logo.png"));
   return (
-    <main className="cn">
+    <main className="cn education-page">
       <Cinematic fixed={1.5} />
       <CnHeader />
       <section className="cn-sec" data-stage>
@@ -24,7 +27,7 @@ export default function EducationPage() {
           <p className="cn-eyebrow cn-reveal">EDUCATION</p>
           <h1 className="cn-reveal">Learning with <em>a direction.</em></h1>
           <div className="cn-school cn-reveal">
-            <Image src="/shine-mongol-logo.png" alt="Shine Mongol School logo" width={96} height={96} />
+            {hasLogo && <Image src="/shine-mongol-logo.png" alt="Shine Mongol School logo" width={96} height={96} />}
             <div>
               <span>CLASS OF 2027 · SECONDARY EDUCATION</span>
               <h2>Shine Mongol School</h2>
@@ -42,7 +45,7 @@ export default function EducationPage() {
           </div>
         </div>
       </section>
-      <CnFooter prev={{ href: "/#work", label: "Projects" }} next={{ href: "/honors", label: "Honors" }} />
+      <CnFooter prev={{ href: "/myprojects", label: "Projects" }} next={{ href: "/honors", label: "Honors" }} />
     </main>
   );
 }

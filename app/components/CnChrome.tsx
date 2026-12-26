@@ -6,7 +6,7 @@ export function CnHeader() {
       <Link href="/" className="cn-logo" aria-label="MI, home">MI<span>.</span></Link>
       <nav aria-label="Main navigation">
         <Link href="/#about">About</Link>
-        <Link href="/#work">Projects</Link>
+        <Link href="/myprojects">Projects</Link>
         <Link href="/education">Education</Link>
         <Link href="/honors">Honors</Link>
         <Link href="/#contact">Contact</Link>
