@@ -104,7 +104,7 @@ export default function Home() {
           <p className="cn-lead cn-item" data-at="4.95">Ulaanbaatar · Class of 2027 · Intended major: Computer Science</p>
         </div>
         <div className="cn-col cn-side">
-          <dl className="cn-glance cn-item" data-at="5.0"><div><dt>GPA</dt><dd>4.0 / 4.0</dd></div><div><dt>Class rank</dt><dd>5 / 140</dd></div></dl>
+          <dl className="cn-glance cn-item" data-at="5.0"><div><dt>GPA</dt><dd>4.0 / 4.0</dd></div><div><dt>Class rank</dt><dd>4 / 140</dd></div></dl>
           <div className="cn-tags cn-item" data-at="5.1"><i>React</i><i>Next.js</i><i>TypeScript</i><i>Node.js</i><i>Three.js</i><i>Computer vision</i></div>
           <div className="cn-links cn-item" data-at="5.15"><Link href="/education">Education ↗</Link><Link href="/honors">Honors ↗</Link></div>
         </div>
