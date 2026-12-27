@@ -26,7 +26,7 @@ const groups: { id: string; title: string; projects: Project[] }[] = [
       {
         name: "Suprep",
         role: "Full-Stack Developer",
-        org: "SAT Math platform · 800+ students",
+        org: "SAT Math platform · 250+ students",
         description:
           "For our generation, the daily commute is a silent thief—stealing hours of focus in crowded buses and standstill traffic, leaving students drained before they ever open a textbook. Suprep was born to reclaim that lost territory. We built a bridge between dead time and deep learning, turning every red light and bus stop into a stepping stone toward SAT Math mastery.",
         tags: ["React", "Node.js", "SAT Math"],
@@ -101,12 +101,13 @@ const groups: { id: string; title: string; projects: Project[] }[] = [
         tags: ["Interpretation", "Cultural Exchange", "Sustainability"],
       },
       {
-        name: "Tuul River Eco Project",
-        role: "Environmental Volunteer",
-        org: "Golomt Bank Initiative",
+        name: "Charity Movie Night",
+        role: "Full-Stack Website Developer",
+        org: "Shine Mongol School",
         description:
-          "Joined Golomt Bank’s Tuul River cleanup drives, removing waste along the riverbanks and supporting local environmental awareness and conservation efforts.",
-        tags: ["Environment", "Conservation"],
+          "Built a booking website for a school charity movie night, raising 3 million MNT (about $850) to buy daily essentials for local children.",
+        tags: ["Full-Stack", "Booking System", "Charity"],
+        liveUrl: "https://movienight-booking.vercel.app/",
       },
     ],
   },
