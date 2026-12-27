@@ -6,11 +6,11 @@ import { CnHeader, CnFooter } from "../components/CnChrome";
 import "../cinematic.css";
 
 const honors = [
-  { year: "GRADES 10, 11", level: "NATIONAL", title: "National Master of Sports in Gymnastics", detail: "Earned the National Master of Sports title after previously receiving the Deputy Master of Sports title. Competed with the Bayangol District team and Bolor Gymnastics Club; the resume records 30+ national and international medals." },
-  { year: "GRADE 12", level: "ORGANIZATION · SOFTWARE DEVELOPMENT", title: "1st & 2nd Place — PineQuest Season 5 Hackathon", detail: "Placed first and second in the PineQuest Season 5 software development hackathon." },
-  { year: "GRADE 11", level: "ACADEMIC RECOGNITION", title: "Top Scholar Award", detail: "Awarded by the Children’s Palace of Mongolia." },
-  { year: "GRADE 11", level: "REGIONAL · CITY & DISTRICT", title: "Mongolian Language & Literature Olympiad", detail: "2nd place at the district olympiad and 3rd place at the Ulaanbaatar city olympiad." },
-  { year: "GRADE 11", level: "TEAM COMPETITION", title: "2nd Place — Team Physics Olympiad", detail: "Second place in the team physics olympiad." },
+  { year: "GRADES 10, 11", level: "NATIONAL", title: "National Master of Sports, Rhythmic Gymnastics", detail: "Awarded by the Mongolian Gymnastics Federation, after earlier earning the Deputy Master of Sports title." },
+  { year: "GRADE 12", level: "REGIONAL", title: "1st & 2nd Place — PineQuest Season 5 Hackathon", detail: "1st place in Round 1 and 2nd place in Round 2, among 12 teams." },
+  { year: "GRADE 11", level: "STATE/REGIONAL", title: "Mongolian Language & Literature Olympiad", detail: "Silver at district level (2nd of 250) and bronze at city level (3rd of 50)." },
+  { year: "GRADE 11", level: "NATIONAL", title: "2nd Place — National Team Physics Olympiad", detail: "Second place out of 34 teams." },
+  { year: "GRADE 11", level: "NATIONAL", title: "Top Scholar Award", detail: "Awarded by the Children’s Palace of Mongolia." },
 ];
 
 // Every image dropped into public/honors shows up in the carousel, sorted by file name.

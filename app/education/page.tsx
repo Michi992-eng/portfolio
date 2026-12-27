@@ -34,7 +34,7 @@ export default function EducationPage() {
               <p>Ulaanbaatar, Mongolia · Mongolian National Curriculum, Grade 12.</p>
             </div>
           </div>
-          <dl className="cn-glance cn-reveal"><div><dt>GPA</dt><dd>4.0 / 4.0</dd></div><div><dt>Class rank</dt><dd>4 / 140</dd></div></dl>
+          <dl className="cn-glance cn-reveal"><div><dt>GPA</dt><dd>4.0 / 4.0</dd></div><div><dt>Class rank</dt><dd>5 / 140</dd></div></dl>
         </div>
       </section>
       <section className="cn-sec" data-stage>

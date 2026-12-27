@@ -142,12 +142,12 @@ function Rig({ room }) {
     // the about page runs through all four apparatus by itself; a manual pick still wins
     const chapter = room ? wordAt(scrollState.stage) : -1;
     auto.current = chapter === 1 ? auto.current + dt : 0;
-    const pi = scrollState.pick ?? (chapter === 1 ? Math.floor(auto.current / 4.5) % PICK.length : null);
+    const pi = scrollState.pick ?? (chapter === 1 ? Math.floor(auto.current / 7) % PICK.length : null);
     const o = ov.current, pk = pi === null ? null : PICK[pi];
     // the background page belongs to the routine
     away.current += ((chapter === 2 ? 1 : 0) - away.current) * (scrollState.snap ? 1 : 1 - Math.exp(-6 * dt));
     if (pk) {
-      const at = room ? RPICK[pi] : { z: pk.z, x: pk.x[s > 3.15 && s < 4.5 ? 1 : 0] }, k = 1 - Math.exp(-2.5 * dt);
+      const at = room ? RPICK[pi] : { z: pk.z, x: pk.x[s > 3.15 && s < 4.5 ? 1 : 0] }, k = 1 - Math.exp(-1.3 * dt); // how fast one apparatus morphs into the next
       if (o.w < 0.01) { o.m = s; o.x = at.x; o.z = at.z; }
       o.m += (pk.m - o.m) * k; o.x += (at.x - o.x) * k; o.z += (at.z - o.z) * k;
     }
@@ -170,7 +170,7 @@ function Rig({ room }) {
     wd.forEach((x, n) => { mm.color.r += cols[n].r * x; mm.color.g += cols[n].g * x; mm.color.b += cols[n].b * x; mm.metalness += metal[n] * x; mm.roughness += rough[n] * x; });
     mm.color.lerp(new THREE.Color(1, 1, 1), P.stk); mm.metalness = lerp(mm.metalness, 0.2, P.stk); mm.roughness = lerp(mm.roughness, 0.35, P.stk);
     mm.clearcoat = lerp(a * (1 - b), 1, P.stk);
-    // on the home page the figure takes the stage back for the contact scene
+    // on the home page the apparatus leaves the stage for the contact scene
     const wide = size.width > 900, sc = ss(0.6, 1.0, m3) * (room ? (1 - ss(5.15, 5.45, s) * (1 - o.w)) * (1 - away.current) : 1);
     grp.current.visible = sc > 0.01;
     grp.current.scale.setScalar(Math.max(sc, 0.001) * (wide ? (room ? 0.98 : 1) : 0.78) * lerp(1, 0.74, ss(3.0, 3.4, m3) * (1 - ss(4.5, 4.9, m3))));
@@ -195,7 +195,7 @@ function Rig({ room }) {
   );
 }
 
-// ---- home page set: wireframe room, round stage, curved 3D title, particle figure ----
+// ---- home page set: wireframe room, round stage, curved 3D title ----
 const DISC = 4.5, RW = 5.35, FLOOR = -1.95, CEIL = 3.9, BACK = -6.4, FRONT = 20, TOP = FLOOR + 0.22;
 function roomLines() {
   const p = [], seg = (...v) => p.push(...v);
@@ -257,61 +257,24 @@ function Room() {
 }
 
 // extruded-looking words that wrap around the front of the stage
-const WORDS = ["MICHID-ERDENE", "ABOUT", "BACKGROUND", "PROJECTS", "EDUCATION", "SAY HELLO"];
+const WORDS = ["MICHID-ERDENE CHADRAABAL", "ABOUT", "BACKGROUND", "PROJECTS", "EDUCATION", "SAY HELLO"];
 const wordAt = (s) => (s < 0.85 ? 0 : s < 2.1 ? 1 : s < 3.15 ? 2 : s < 4.6 ? 3 : s < 5.3 ? 4 : 5);
 const LAYERS = 16;
-function Word({ text, index }) {
-  const grp = useRef(), ang = useRef(null);
-  const { geo, mats } = useMemo(() => {
-    const c = document.createElement("canvas"), x = c.getContext("2d"), font = FONT;
-    x.font = font;
-    c.width = Math.ceil(x.measureText(text).width) + 40; c.height = 190;
-    x.font = font; x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(text, c.width / 2, 103);
-    const map = new THREE.CanvasTexture(c); map.anisotropy = 8; map.colorSpace = THREE.SRGBColorSpace;
-    const r = 3.7, ratio = c.width / c.height, w = Math.min(5.1, 0.7 * ratio), h = w / ratio;
-    const geo = new THREE.CylinderGeometry(r, r, h, 96, 1, true, -w / r / 2, w / r);
-    geo.translate(0, h / 2, 0);
-    const mats = Array.from({ length: LAYERS }, () => new THREE.MeshBasicMaterial({ map, alphaTest: 0.5, fog: false }));
-    return { geo, mats };
-  }, [text]);
-  useFrame(({ size }, dt) => {
-    const q = setScale(size);
-    grp.current.scale.x = grp.current.scale.z = q;
-    const s = storyStage(), on = wordAt(s) === index ? 1 : 0;
-    // turntable: finished titles swing out to the left, upcoming ones wait on the right
-    const to = on ? 0 : index < wordAt(s) ? -1.6 : 1.6;
-    if (ang.current === null || scrollState.snap) ang.current = to;
-    ang.current += (to - ang.current) * (1 - Math.exp(-5 * Math.min(dt, 0.05)));
-    const off = Math.abs(ang.current) / 1.6;
-    grp.current.visible = off < 0.93;
-    grp.current.scale.y = 1 - 0.6 * off;
-    grp.current.rotation.y = ang.current;
-    const light = isLight(s);
-    mats.forEach((m, i) => {
-      if (i === LAYERS - 1) m.color.set(light ? "#101012" : "#f4f3ee");
-      else m.color.setScalar(light ? lerp(0.22, 0.12, i / LAYERS) : lerp(0.09, 0.3, i / LAYERS));
-    });
-  });
-  return (
-    <group ref={grp} position-y={TOP} visible={false}>
-      {mats.map((m, i) => { const q = 1 - 0.0045 * (LAYERS - 1 - i); return <mesh key={i} geometry={geo} material={m} scale={[q, 1, q]} />; })}
-    </group>
-  );
-}
-
-// name and email titles: one mesh stack per letter, so each one hops away from the cursor and bounces back
+// stage titles: one mesh stack per letter, so each one hops away from the cursor and bounces back
 const EMAIL = "chmichiderdene@gmail.com";
 const FONT = '800 200px "Avenir Next Condensed", "HelveticaNeue-CondensedBold", "Arial Narrow", sans-serif';
 const hot = { chip: false, mail: false };
 const setCursor = () => { document.body.style.cursor = hot.chip || hot.mail ? "pointer" : ""; };
-function LetterWord({ text, index, width, href }) {
+function LetterWord({ text, index, width, like, href, tall = 1 }) {
   const grp = useRef(), ang = useRef(null), refs = useRef([]), over = useRef(false), mouse = useRef(null);
   const { gl } = useThree();
   const letters = useMemo(() => {
     const font = FONT;
     const m = document.createElement("canvas").getContext("2d"); m.font = font;
     const adv = [...text].map((ch) => m.measureText(ch).width + 10), total = adv.reduce((a, b) => a + b, 0);
-    const r = 3.75, u = width / total; // world units per font pixel
+    // world units per font pixel; `like` borrows the letter size of another title set at the same width
+    const ref = like ? [...like].reduce((a, ch) => a + m.measureText(ch).width + 10, 0) : total;
+    const r = 3.75, u = width / ref;
     let run = -total / 2;
     return [...text].map((ch, i) => {
       const c = document.createElement("canvas"), x = c.getContext("2d");
@@ -325,7 +288,7 @@ function LetterWord({ text, index, width, href }) {
       const a = ((run + adv[i] / 2) * u) / r; run += adv[i];
       return { geo, mats, a, r, h, k: { x: 0, y: 0, z: 0, t: 0 }, v: { x: 0, y: 0, z: 0, t: 0 } };
     });
-  }, [text, width]);
+  }, [text, width, like]);
   useEffect(() => {
     const move = (e) => { mouse.current = e.pointerType === "touch" ? null : [e.clientX, e.clientY]; };
     const click = (e) => { if (href && over.current && !e.target.closest?.("a, button")) location.href = href; };
@@ -342,7 +305,7 @@ function LetterWord({ text, index, width, href }) {
     ang.current += (to - ang.current) * (1 - Math.exp(-5 * dt));
     const off = Math.abs(ang.current) / 1.6, q = setScale(size), g = grp.current;
     g.visible = off < 0.93;
-    g.scale.set(q, 1 - 0.6 * off, q);
+    g.scale.set(q, (1 - 0.6 * off) * tall, q);
     g.rotation.y = ang.current;
     g.updateWorldMatrix(true, false);
     const rect = gl.domElement.getBoundingClientRect(), light = isLight(s);
@@ -381,195 +344,111 @@ function LetterWord({ text, index, width, href }) {
   );
 }
 
-// portrait as a volumetric point cloud. /figure.png: R = luminance, B = cut-out mask.
-// Each row of the silhouette becomes an elliptical cross-section (so head and shoulders have sides and a back),
-// with extra relief for the face, nose and raised hand.
-const COUNT = 220000;
-const LIGHT_DIR = new THREE.Vector3(-0.55, 0.45, 0.7).normalize();
-function sampleFigure(img, ink) { // ink: dots follow the shadows, for the light theme
-  const K = 4, w = img.width * K, h = img.height * K, c = document.createElement("canvas");
-  c.width = w; c.height = h;
-  const x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high"; x.drawImage(img, 0, 0, w, h);
-  const d = x.getImageData(0, 0, w, h).data;
-  // unsharp mask on luminance (red): eyes, lips and hair edges stand out
-  x.filter = `blur(${2.5 * K}px)`; x.drawImage(img, 0, 0, w, h);
-  const soft = x.getImageData(0, 0, w, h).data;
-  for (let i = 0; i < d.length; i += 4) d[i] = cl((d[i] - 128) * 1.15 + 128 + 1.6 * (d[i] - soft[i]), 0, 255);
-  const at = (px, py, ch) => { // bilinear
-    const x0 = Math.floor(px), y0 = Math.floor(py), x1 = Math.min(x0 + 1, w - 1), y1 = Math.min(y0 + 1, h - 1), fx = px - x0, fy = py - y0;
-    const v = (i, j) => d[(j * w + i) * 4 + ch] / 255;
-    return lerp(lerp(v(x0, y0), v(x1, y0), fx), lerp(v(x0, y1), v(x1, y1), fx), fy);
-  };
-  const L = new Float32Array(h), Rr = new Float32Array(h);
-  for (let y = 0; y < h; y++) {
-    let a = -1, b = -1;
-    for (let i = 0; i < w; i++) if (d[(y * w + i) * 4 + 2] > 76) { if (a < 0) a = i; b = i; }
-    L[y] = a < 0 ? w / 2 : a; Rr[y] = a < 0 ? w / 2 : b;
-  }
-  const smooth = (src) => src.map((_, y) => { let t = 0, n = 0; for (let k = Math.max(0, y - 5 * K); k <= Math.min(h - 1, y + 5 * K); k++) { t += src[k]; n++; } return t / n; });
-  const xl = smooth(L), xr = smooth(Rr);
-  const g = (px, py, cx, cy, sx, sy) => Math.exp(-(((px - cx) / sx) ** 2 + ((py - cy) / sy) ** 2));
-  const body = (px, py) => {
-    const y = Math.round(cl(py, 0, h - 1)), hw = Math.max(1, (xr[y] - xl[y]) / 2), t = cl((px - (xl[y] + xr[y]) / 2) / hw, -1, 1);
-    return Math.sqrt(1 - t * t) * hw * lerp(0.88, 0.52, ss(0.58, 0.8, py / h));
-  };
-  const fw = w / 188, fh = h / 214;
-  const front = (px, py) => {
-    const u = px / fw, v = py / fh;
-    return body(px, py) + fw * (13 * g(u, v, 103, 98, 32, 42) + 13 * g(u, v, 104, 108, 7, 15) + 5 * g(u, v, 101, 127, 14, 7)
-      - 5 * (g(u, v, 87, 88, 11, 7) + g(u, v, 121, 88, 11, 7)) + 30 * g(u, v, 48, 143, 17, 28));
-  };
-  const pos = new Float32Array(COUNT * 3), nrm = new Float32Array(COUNT * 3), rnd = new Float32Array(COUNT * 4), lum = new Float32Array(COUNT);
-  const H = 3.45, S = H / h, N = new THREE.Vector3();
-  let n = 0;
-  for (let tries = 0; n < COUNT && tries < COUNT * 250; tries++) {
-    const px = Math.random() * (w - 1), py = Math.random() * (h - 1), m = at(px, py, 2);
-    if (m < 0.08) continue;
-    const back = Math.random() < 0.38, f = back ? (a, b) => -body(a, b) : front, z = f(px, py);
-    N.set(-(f(px + 1, py) - f(px - 1, py)) / 2, (f(px, py + 1) - f(px, py - 1)) / 2, 1);
-    if (back) N.set(-N.x, -N.y, -1);
-    const area = Math.min(4, N.length()); // steep sides need more samples per pixel
-    N.normalize();
-    const lit = 0.3 + 0.7 * Math.max(0, N.dot(LIGHT_DIR));
-    // photo tone on the front, fading into hair / hoodie tone round the sides and back
-    const photo = back ? 0 : ss(0.15, 0.6, N.z), l = lerp(0.16, at(px, py, 0), photo);
-    const dens = ink
-      ? 0.06 + 0.94 * Math.pow(1 - l, 1.5) * lerp(1.15 - 0.6 * lit, 1, photo)
-      : 0.06 + 0.94 * Math.pow(l, 1.6) * (0.55 + 0.45 * lit) + 0.3 * lit * (1 - photo);
-    if (Math.random() > m * ss(0.01, 0.2, (h - py) / h) * Math.min(1, dens) * area / 4) continue;
-    pos.set([(px - w * 0.52) * S, (h - py) * S, (z + (Math.random() - 0.5) * 2.5 * K) * S], n * 3);
-    nrm.set([N.x, N.y, N.z], n * 3);
-    rnd.set([Math.random(), Math.random(), Math.random(), Math.random()], n * 4);
-    lum[n++] = ink ? 0.55 + 0.45 * (1 - l) : 0.4 + 0.6 * Math.max(l, 0.55 * lit);
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  geo.setAttribute("aNrm", new THREE.BufferAttribute(nrm, 3));
-  geo.setAttribute("aRnd", new THREE.BufferAttribute(rnd, 4));
-  geo.setAttribute("aLum", new THREE.BufferAttribute(lum, 1));
-  geo.setDrawRange(0, n);
-  return geo;
+// the gymnast: a cartoon sketch (/gymnast.png, traced from a competition photo) standing on the stage
+function softSpot(rgb) {
+  const c = document.createElement("canvas"); c.width = c.height = 128;
+  const x = c.getContext("2d"), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(0.45, `rgba(${rgb},0.6)`); g.addColorStop(1, `rgba(${rgb},0)`);
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
 }
-const VERT = `
-  attribute vec4 aRnd; attribute float aLum; attribute vec3 aNrm;
-  uniform float uIn, uTime, uSize;
-  varying float vA;
-  void main() {
-    float t = clamp(uIn * 1.6 - aRnd.w * 0.6, 0.0, 1.0);
-    t = 1.0 - pow(1.0 - t, 3.0);
-    float an = aRnd.x * 6.2832, cz = aRnd.y * 2.0 - 1.0;
-    vec3 dir = vec3(sqrt(1.0 - cz * cz) * vec2(cos(an), sin(an)), cz);
-    vec3 core = vec3(0.0, 1.6, 0.0);
-    vec3 p = mix(core + dir * 0.06, position, t) + dir * sin(t * 3.14159) * (0.5 + 1.4 * aRnd.z);
-    p += 0.01 * vec3(sin(uTime * 1.3 + aRnd.x * 40.0), cos(uTime * 1.1 + aRnd.y * 40.0), sin(uTime * 0.9 + aRnd.z * 40.0));
-    vec4 mv = modelViewMatrix * vec4(p, 1.0);
-    gl_Position = projectionMatrix * mv;
-    gl_PointSize = uSize * (0.7 + 0.8 * aRnd.z) / -mv.z;
-    float facing = dot(normalize(normalMatrix * aNrm), normalize(-mv.xyz));
-    vA = aLum * smoothstep(0.0, 0.25, uIn) * mix(1.0, smoothstep(-0.2, 0.25, facing), t);
-  }`;
-const FRAG = `
-  uniform vec3 uColor;
-  varying float vA;
-  void main() {
-    float d = length(gl_PointCoord - 0.5);
-    if (d > 0.5 || vA < 0.02) discard;
-    gl_FragColor = vec4(uColor, vA * smoothstep(0.5, 0.2, d));
-  }`;
-function Figure() {
-  const [geos, setGeos] = useState(null);
-  const pts = useRef(), mat = useRef(), p = useRef(0);
+const H_GYM = 3.6, W_GYM = (H_GYM * 1160) / 1460; // size of the picture
+const at = (px) => (px / 1160 - 0.5) * W_GYM; // picture column (on a 1160-wide grid) -> stage x
+// floor marks: [x, width, depth, opacity, light]
+const MARKS = [[0, 4.2, 2.6, 0.16, true], [at(885), 0.95, 0.42, 0.9], [at(745), 0.55, 0.3, 0.85], [at(360), 1.5, 0.3, 0.45]];
+// hand-drawn arrow naming the element, 400 canvas px to one stage unit
+function arrowLabel() {
+  const c = document.createElement("canvas"); c.width = 880; c.height = 400;
+  const x = c.getContext("2d");
+  x.strokeStyle = x.fillStyle = "#e9b9ca"; x.lineCap = x.lineJoin = "round";
+  x.font = '700 110px "Chalkboard SE", "Comic Sans MS", "Marker Felt", cursive'; x.textAlign = "center";
+  x.save(); x.translate(250, 130); x.rotate(-0.08); x.fillText("Penché", 0, 0); x.restore();
+  const stroke = (w, d) => { x.lineWidth = w; x.beginPath(); x.moveTo(250 + d, 175); x.bezierCurveTo(300, 330 + d, 600, 350 - d, 850, 290); x.stroke(); };
+  stroke(10, 0); stroke(3, 9); // second pass, like a pencil going over the line
+  x.lineWidth = 10; x.beginPath(); x.moveTo(785, 262); x.lineTo(852, 289); x.lineTo(806, 345); x.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+function Gymnast() {
+  const grp = useRef(), mats = useRef([]), p = useRef(0);
+  const [tex, setTex] = useState(null);
+  const spots = useMemo(() => [softSpot("0,0,0"), softSpot("255,246,235")], []);
+  const label = useMemo(arrowLabel, []);
   useEffect(() => {
-    let dead = false;
-    const img = new Image();
-    img.onload = () => { if (!dead) setGeos([sampleFigure(img, false), sampleFigure(img, true)]); };
-    img.src = "/figure.png";
-    return () => { dead = true; };
+    let dead = false, t;
+    new THREE.TextureLoader().load("/gymnast.png?v=3", (loaded) => {
+      loaded.colorSpace = THREE.SRGBColorSpace; loaded.anisotropy = 8;
+      t = loaded;
+      if (dead) t.dispose(); else setTex(t);
+    });
+    return () => { dead = true; t?.dispose(); };
   }, []);
-  const uniforms = useMemo(() => ({ uIn: { value: 0 }, uTime: { value: 0 }, uSize: { value: 10 }, uColor: { value: new THREE.Color() } }), []);
-  useFrame(({ clock, pointer, gl, size }, dt) => {
-    if (!pts.current || !geos) return;
-    const s = shownStage(), on = s < 0.55 || s > 5.3 ? 1 : 0;
-    p.current = scrollState.snap ? on : cl(p.current + (on ? 1 / 2.2 : -1 / 1.1) * Math.min(dt, 0.05));
-    pts.current.visible = p.current > 0.001;
-    const u = mat.current.uniforms;
-    const light = isLight(storyStage()) ? 1 : 0;
-    pts.current.geometry = geos[light];
-    u.uColor.value.set(light ? "#141417" : "#f5f4ed");
-    u.uIn.value = p.current; u.uTime.value = clock.elapsedTime; u.uSize.value = 11 * gl.getPixelRatio() * size.height / 800;
-    pts.current.rotation.y += (0.42 * Math.sin(clock.elapsedTime * 0.5) + pointer.x * 0.6 - pts.current.rotation.y) * 0.06;
-    pts.current.rotation.x += (-pointer.y * 0.1 - pts.current.rotation.x) * 0.06;
-  });
-  if (!geos) return null;
-  return (
-    <points ref={pts} geometry={geos[0]} position-y={TOP - 0.05} frustumCulled={false}>
-      <shaderMaterial ref={mat} vertexShader={VERT} fragmentShader={FRAG} uniforms={uniforms} transparent depthWrite />
-    </points>
-  );
-}
-
-// the gymnast: /routine.mp4 is the cut-out routine on black, drawn live as particles
-const GRID = 330;
-const RVERT = `
-  attribute vec4 aRnd;
-  uniform sampler2D uTex;
-  uniform float uIn, uTime, uSize;
-  varying float vA;
-  void main() {
-    vec2 uv = position.xy;
-    float v = texture2D(uTex, uv).r;
-    float t = clamp(uIn * 1.6 - aRnd.w * 0.6, 0.0, 1.0);
-    t = 1.0 - pow(1.0 - t, 3.0);
-    float an = aRnd.x * 6.2832, cz = aRnd.y * 2.0 - 1.0;
-    vec3 dir = vec3(sqrt(1.0 - cz * cz) * vec2(cos(an), sin(an)), cz);
-    vec3 home = vec3((uv.x - 0.5) * 4.5, (uv.y - 0.06) * 4.5, v * 0.22 + (aRnd.z - 0.5) * 0.3);
-    vec3 core = vec3(0.0, 1.5, 0.0);
-    vec3 p = mix(core + dir * 0.06, home, t) + dir * sin(t * 3.14159) * (0.5 + 1.4 * aRnd.z);
-    p += 0.008 * vec3(sin(uTime * 1.3 + aRnd.x * 40.0), cos(uTime * 1.1 + aRnd.y * 40.0), 0.0);
-    vec4 mv = modelViewMatrix * vec4(p, 1.0);
-    gl_Position = projectionMatrix * mv;
-    float on = smoothstep(0.1, 0.2, v);
-    gl_PointSize = on * uSize * (0.7 + 0.8 * aRnd.z) / -mv.z;
-    vA = on * (0.55 + 0.45 * v) * smoothstep(0.0, 0.25, uIn);
-  }`;
-function Routine() {
-  const pts = useRef(), mat = useRef(), p = useRef(0);
-  const { video, tex, geo } = useMemo(() => {
-    const video = document.createElement("video");
-    Object.assign(video, { muted: true, loop: true, playsInline: true, preload: "auto", src: "/routine.mp4" });
-    const tex = new THREE.VideoTexture(video);
-    const n = GRID * GRID, pos = new Float32Array(n * 3), rnd = new Float32Array(n * 4);
-    for (let i = 0; i < n; i++) {
-      pos.set([((i % GRID) + Math.random()) / GRID, (Math.floor(i / GRID) + Math.random()) / GRID, 0], i * 3);
-      rnd.set([Math.random(), Math.random(), Math.random(), Math.random()], i * 4);
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    geo.setAttribute("aRnd", new THREE.BufferAttribute(rnd, 4));
-    return { video, tex, geo };
-  }, []);
-  useEffect(() => () => { video.pause(); tex.dispose(); }, [video, tex]);
-  const uniforms = useMemo(() => ({ uTex: { value: tex }, uIn: { value: 0 }, uTime: { value: 0 }, uSize: { value: 10 }, uColor: { value: new THREE.Color("#f5f4ed") } }), [tex]);
-  useFrame(({ clock, pointer, gl, size }, dt) => {
+  useFrame(({ size }, dt) => {
+    if (!grp.current) return;
     const on = wordAt(storyStage()) === 2 ? 1 : 0;
-    p.current = scrollState.snap ? on : cl(p.current + (on ? 1 / 1.6 : -1 / 0.8) * Math.min(dt, 0.05));
-    pts.current.visible = p.current > 0.001;
-    if (on && video.paused) video.play().catch(() => {});
-    else if (!pts.current.visible && !video.paused) video.pause();
-    const u = mat.current.uniforms;
-    u.uIn.value = p.current; u.uTime.value = clock.elapsedTime; u.uSize.value = 14.5 * gl.getPixelRatio() * size.height / 800;
-    pts.current.position.y = TOP - 0.05 + (size.width > 900 ? 0 : 0.7);
-    pts.current.scale.setScalar(size.width > 900 ? 1 : 0.8);
-    pts.current.rotation.y += (pointer.x * 0.35 - pts.current.rotation.y) * 0.06;
+    p.current = scrollState.snap ? on : cl(p.current + (on ? 1 / 1.2 : -1 / 0.6) * Math.min(dt, 0.05));
+    const e = ss(0, 1, p.current);
+    grp.current.visible = e > 0.01;
+    mats.current.forEach((m) => { if (m) m.opacity = e * m.userData.max; });
+    grp.current.position.set(0, TOP, -0.7); // on the disc's surface, set back so the title clears the feet
+    grp.current.scale.setScalar(setScale(size)); // shrinks with the disc on narrow screens
   });
+  if (!tex) return null;
   return (
-    <points ref={pts} geometry={geo} visible={false} frustumCulled={false}>
-      <shaderMaterial ref={mat} vertexShader={RVERT} fragmentShader={FRAG} uniforms={uniforms} transparent depthWrite={false} />
-    </points>
+    <group ref={grp} visible={false}>
+      {MARKS.map(([x, w, d, max, light], i) => (
+        <mesh key={i} position={[x, 0.012 + i * 0.002, 0]} rotation-x={-Math.PI / 2}>
+          <planeGeometry args={[w, d]} />
+          <meshBasicMaterial ref={(m) => { mats.current[i] = m; }} userData={{ max }} map={spots[light ? 1 : 0]} transparent depthWrite={false} toneMapped={false} fog={false} />
+        </mesh>
+      ))}
+      {/* its tip stops just short of the raised leg */}
+      <mesh position={[-0.2, 2.6, 0.02]}>
+        <planeGeometry args={[2.2, 1]} />
+        <meshBasicMaterial ref={(m) => { mats.current[MARKS.length + 1] = m; }} userData={{ max: 1 }} map={label} transparent depthWrite={false} toneMapped={false} fog={false} />
+      </mesh>
+      {/* the bottom of the standing foot sits 32px above the picture's lower edge */}
+      <mesh position={[0, H_GYM / 2 - (32 / 1460) * H_GYM, 0]}>
+        <planeGeometry args={[W_GYM, H_GYM]} />
+        <meshBasicMaterial ref={(m) => { mats.current[MARKS.length] = m; }} userData={{ max: 1 }} map={tex} transparent alphaTest={0.01} depthWrite={false} toneMapped={false} fog={false} />
+      </mesh>
+    </group>
   );
 }
 
-// social chips orbiting the figure on the contact section
+// the photo on the first page: /portrait.png, cut out of its background
+function Portrait() {
+  const mesh = useRef(), mat = useRef(), p = useRef(0);
+  const [tex, setTex] = useState(null);
+  useEffect(() => {
+    let dead = false, t;
+    new THREE.TextureLoader().load("/portrait.png", (loaded) => {
+      loaded.colorSpace = THREE.SRGBColorSpace; loaded.anisotropy = 8;
+      t = loaded;
+      if (dead) t.dispose(); else setTex(t);
+    });
+    return () => { dead = true; t?.dispose(); };
+  }, []);
+  useFrame(({ size }, dt) => {
+    if (!mesh.current) return;
+    const on = wordAt(storyStage()) === 0 ? 1 : 0;
+    p.current = scrollState.snap ? on : cl(p.current + (on ? 1 / 1.2 : -1 / 0.6) * Math.min(dt, 0.05));
+    const q = setScale(size);
+    mesh.current.visible = p.current > 0.001;
+    mat.current.opacity = ss(0, 1, p.current);
+    mesh.current.scale.setScalar(q);
+    mesh.current.position.set(0, TOP + (3.45 * q) / 2, -0.7);
+  });
+  if (!tex) return null;
+  return (
+    <mesh ref={mesh} visible={false}>
+      <planeGeometry args={[(3.45 * 1212) / 1380, 3.45]} />
+      <meshBasicMaterial ref={mat} map={tex} transparent depthWrite={false} toneMapped={false} fog={false} />
+    </mesh>
+  );
+}
+
+// social chips orbiting the stage on the contact section
 const octocat = "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z";
 const SOCIALS = [
   { href: "https://www.instagram.com/", draw: (x) => {
@@ -667,10 +546,10 @@ export default function Scene({ room = false }) {
         <Lightformer form="ring" intensity={2} position={[0, -1, 6]} scale={4} />
       </Environment>
       <Rig room={room} />
-      {room && <><Room /><Figure /><Routine /><Socials />{WORDS.map((t, i) => {
-        if (i === 0) return <LetterWord key={t} text={t} index={i} width={5.3} />;
-        if (i === WORDS.length - 1) return <LetterWord key={t} text={EMAIL.toUpperCase()} index={i} width={6.3} href={"mailto:" + EMAIL} />;
-        return <Word key={t} text={t} index={i} />;
+      {room && <><Room /><Portrait /><Gymnast /><Socials />{WORDS.map((t, i) => {
+        // every title on the stage shares the name's type: same letter size, spacing, height and distance
+        const last = i === WORDS.length - 1;
+        return <LetterWord key={t} text={last ? EMAIL.toUpperCase() : t} index={i} width={7.2} like={WORDS[0]} tall={1.3} href={last ? "mailto:" + EMAIL : undefined} />;
       })}</>}
       <ContactShadows position={[0, room ? TOP + 0.01 : -2.8, 0]} opacity={0.5} scale={room ? 6.5 : 16} blur={2.8} far={6} />
     </Canvas>

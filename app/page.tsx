@@ -58,33 +58,40 @@ export default function Home() {
       <section className="cn-scene right" data-at="3.3" data-until="4.5">
         <div className="cn-col" id="projects">
           <p className="cn-eyebrow cn-item" data-at="3.35">03 / PROJECTS</p>
-          <article className="cn-project cn-item" data-at="3.35" data-until="3.65">
+          <article className="cn-project cn-item" data-at="3.35" data-until="3.58">
             <span>PROJECT 01 · FOUNDER</span>
             <h2>Gymnastics Competition Management System</h2>
             <p>An AI-powered judging system that uses camera-based motion tracking to analyze gymnasts’ movements and assist in performance scoring, with a tablet-based interface for judges.</p>
             <div className="cn-tags"><i>Artificial Intelligence</i><i>Computer Vision</i><i>Motion Tracking</i><i>Human Movement Analysis</i></div>
             <div className="cn-links"><a href="https://rhymnast.pages.dev/" target="_blank" rel="noreferrer">Live site ↗</a></div>
           </article>
-          <article className="cn-project cn-item" data-at="3.65" data-until="3.95">
+          <article className="cn-project cn-item" data-at="3.58" data-until="3.81">
             <span>PROJECT 02 · FULL-STACK DEVELOPER</span>
             <h2>Suprep</h2>
-            <p>An SAT Math learning platform built with React and Node.js, scaled to serve 800+ high school students and expand access to standardized test prep.</p>
+            <p>An SAT Math learning platform built with React and Node.js, used by 250+ high school students to expand access to standardized test prep.</p>
             <div className="cn-tags"><i>React</i><i>Node.js</i><i>SAT Math</i></div>
             <div className="cn-links"><a href="https://suuprep-app.vercel.app/" target="_blank" rel="noreferrer">Live site ↗</a></div>
           </article>
-          <article className="cn-project cn-item" data-at="3.95" data-until="4.23">
+          <article className="cn-project cn-item" data-at="3.81" data-until="4.04">
             <span>PROJECT 03 · WEB DEVELOPER &amp; UI/UX DESIGNER</span>
             <h2>MindMaze Academy</h2>
             <p>The official website of MindMaze Academy, with UI/UX designed to improve course discoverability and students’ access to its programs.</p>
             <div className="cn-tags"><i>Next.js</i><i>React</i><i>TypeScript</i><i>UI/UX</i></div>
             <div className="cn-links"><a href="https://mindmaze-rho.vercel.app/" target="_blank" rel="noreferrer">Live site ↗</a></div>
           </article>
-          <article className="cn-project cn-item" data-at="4.23">
+          <article className="cn-project cn-item" data-at="4.04" data-until="4.27">
             <span>PROJECT 04 · BACK-END DEVELOPER</span>
             <h2>Sudartan</h2>
             <p>A university entrance-exam prep site built with Next.js and React during my internship at PineCone Academy, where I supported back-end workflows, feature integration and team code reviews.</p>
             <div className="cn-tags"><i>Next.js</i><i>React</i></div>
             <div className="cn-links"><a href="https://sudartan.com/" target="_blank" rel="noreferrer">Live site ↗</a></div>
+          </article>
+          <article className="cn-project cn-item" data-at="4.27">
+            <span>PROJECT 05 · FULL-STACK DEVELOPER</span>
+            <h2>Charity Movie Night</h2>
+            <p>I built the booking website behind our school’s charity movie night, turning every seat into support: 3 million MNT (about $850) raised to buy daily essentials for local children.</p>
+            <div className="cn-tags"><i>Full-Stack</i><i>Booking System</i><i>Charity</i></div>
+            <div className="cn-links"><a href="https://movienight-booking.vercel.app/" target="_blank" rel="noreferrer">Live site ↗</a></div>
           </article>
         </div>
       </section>
@@ -97,7 +104,7 @@ export default function Home() {
           <p className="cn-lead cn-item" data-at="4.95">Ulaanbaatar · Class of 2027 · Intended major: Computer Science</p>
         </div>
         <div className="cn-col cn-side">
-          <dl className="cn-glance cn-item" data-at="5.0"><div><dt>GPA</dt><dd>4.0 / 4.0</dd></div><div><dt>Class rank</dt><dd>4 / 140</dd></div></dl>
+          <dl className="cn-glance cn-item" data-at="5.0"><div><dt>GPA</dt><dd>4.0 / 4.0</dd></div><div><dt>Class rank</dt><dd>5 / 140</dd></div></dl>
           <div className="cn-tags cn-item" data-at="5.1"><i>React</i><i>Next.js</i><i>TypeScript</i><i>Node.js</i><i>Three.js</i><i>Computer vision</i></div>
           <div className="cn-links cn-item" data-at="5.15"><Link href="/education">Education ↗</Link><Link href="/honors">Honors ↗</Link></div>
         </div>
@@ -111,12 +118,6 @@ export default function Home() {
         </div>
         <div className="cn-col cn-side">
           <a className="cn-mail cn-item" data-at="5.7" href="mailto:chmichiderdene@gmail.com">chmichiderdene@gmail.com ↗</a>
-          <div className="cn-links cn-contact cn-item" data-at="5.8">
-            <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a href="/resume.pdf" download>Resume ↓</a>
-            <a className="cn-btn" href="mailto:chmichiderdene@gmail.com">Say hello</a>
-          </div>
           <p className="cn-foot">© 2026 Michid-Erdene Chadraabal</p>
         </div>
       </section>

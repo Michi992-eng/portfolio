@@ -299,8 +299,6 @@
 .cn-more a { border-bottom: 1px solid #555; }
 #projects { position: relative; min-height: 480px; width: min(520px, 88vw); }
 .cn-contact { flex-wrap: wrap; }
-.cn-btn { padding: 10px 20px; border: 1px solid #f4f2ec !important; border-radius: 99px; }
-.cn-btn:hover { background: #f4f2ec; color: #0a0a0c !important; }
 @media (max-width: 900px) {
   .cn-nav { left: 2%; right: 2%; }
   .cn-nav nav { gap: 4px; }
@@ -426,8 +424,6 @@ main.cn[data-theme="light"] :is(.cn-tags i, .cn-project) { border-color: #cbc9c1
   .cn-intro.cn-split { align-items: stretch; }
 }
 @media (min-width: 901px) { main.cn[data-theme] #projects { width: min(330px, 26vw); } }
-main.cn[data-theme="light"] .cn-btn { border-color: #121215 !important; }
-main.cn[data-theme="light"] .cn-btn:hover { background: #121215; color: #f1f0eb !important; }
 main.cn[data-theme="light"] .cn-foot { color: #66645e; }
 main.cn:is(:not([data-chapter]), [data-chapter="0"], [data-chapter="2"], [data-chapter="5"]) .cn-switch { display: none; }
 
